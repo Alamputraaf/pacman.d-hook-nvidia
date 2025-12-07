@@ -1,0 +1,17 @@
+To avoid the possibility of forgetting to update initramfs after an NVIDIA driver upgrade, you may want to use a pacman hook.
+
+Create a fresh file called /etc/pacman.d/hooks/nvidia.hook and add the following minimal configuration.
+
+[Trigger]
+Operation=Install
+Operation=Upgrade
+Operation=Remove
+Type=Package
+Target=nvidia
+
+[Action]
+Depends=mkinitcpio
+When=PostTransaction
+Exec=/usr/bin/mkinitcpio -P
+
+Everytime a driver updates, this hook will update your initramfs, and prevent your system from breaking.
